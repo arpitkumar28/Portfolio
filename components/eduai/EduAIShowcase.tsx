@@ -1,21 +1,7 @@
-import React, { useState } from 'react'
-import Image from 'next/image'
+import React from 'react'
 import { ExternalLink, ArrowRight, Brain, BookOpen, BarChart3, Zap, Database, Server, Code, GraduationCap } from 'lucide-react'
-import ImageModal from '../ui/ImageModal'
-
-const screenshots = [
-  { src: '/assets/images/eduai-1.jpeg', alt: 'Personalized learning dashboard' },
-  { src: '/assets/images/eduai-2.jpeg', alt: 'AI doubt resolution chat' },
-  { src: '/assets/images/eduai-3.jpeg', alt: 'Progress analytics' },
-  { src: '/assets/images/eduai-4.jpeg', alt: 'Adaptive learning paths' },
-]
 
 export default function EduAIShowcase() {
-  const [modalImage, setModalImage] = useState<{ src: string; alt: string } | null>(null)
-
-  const openModal = (src: string, alt: string) => setModalImage({ src, alt })
-  const closeModal = () => setModalImage(null)
-
   return (
     <section className="eduai-showcase min-h-screen bg-background text-text-primary">
       {/* Hero */}
@@ -372,32 +358,6 @@ export default function EduAIShowcase() {
           </div>
         </section>
 
-        {/* Screenshots */}
-        <section>
-          <h2 className="text-3xl font-bold mb-6">Screenshots</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {screenshots.map((screenshot, index) => (
-              <button
-                key={index}
-                onClick={() => openModal(screenshot.src, screenshot.alt)}
-                className="relative aspect-video rounded-xl overflow-hidden border border-border hover:border-primary transition-colors group"
-              >
-                <Image
-                  src={screenshot.src}
-                  alt={screenshot.alt}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-                  <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity text-sm font-medium">
-                    Click to enlarge
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
-
         {/* Tech Stack */}
         <section>
           <h2 className="text-3xl font-bold mb-6">Tech Stack</h2>
@@ -641,13 +601,6 @@ export default function EduAIShowcase() {
         </section>
       </div>
 
-      {modalImage && (
-        <ImageModal
-          src={modalImage.src}
-          alt={modalImage.alt}
-          onClose={closeModal}
-        />
-      )}
     </section>
   )
 }

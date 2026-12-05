@@ -3,15 +3,15 @@ import Image from 'next/image';
 
 type WelcomePhase = 'playing' | 'fading' | 'done';
 
-// Keep the intro atmospheric without holding the page hostage.
-const INTRO_PLAYBACK_MS = 4_200;
+// Give visitors an intentional welcome, but never make the site feel blocked.
+const INTRO_PLAYBACK_MS = 2_600;
 const FADE_OUT_MS = 500;
 const SESSION_KEY = 'portfolio-welcome-intro-seen';
 
 export const WelcomeScreen: React.FC = () => {
   const [phase, setPhase] = useState<WelcomePhase>('playing');
   const [hydrated, setHydrated] = useState(false);
-  const [gifLoaded, setGifLoaded] = useState(false);
+  const [mascotLoaded, setMascotLoaded] = useState(false);
   const skipButtonRef = useRef<HTMLButtonElement>(null);
   const exitStartedRef = useRef(false);
   const initializedRef = useRef(false);
@@ -111,9 +111,9 @@ export const WelcomeScreen: React.FC = () => {
 
   return (
     <div
-      className={`welcome-screen${!hydrated ? ' welcome-screen--preparing' : ''}${gifLoaded ? ' welcome-screen--playing' : ''}${phase === 'fading' ? ' welcome-screen--fading' : ''}`}
+      className={`welcome-screen${!hydrated ? ' welcome-screen--preparing' : ''}${mascotLoaded ? ' welcome-screen--playing' : ''}${phase === 'fading' ? ' welcome-screen--fading' : ''}`}
       role="dialog"
-      aria-modal="false"
+      aria-modal="true"
       aria-hidden={!hydrated}
       aria-labelledby="welcome-screen-title"
       aria-describedby="welcome-screen-subtitle"
@@ -137,15 +137,20 @@ export const WelcomeScreen: React.FC = () => {
             sizes="(max-width: 600px) 86vw, 508px"
             priority
             unoptimized
-            onLoad={() => setGifLoaded(true)}
+            onLoad={() => setMascotLoaded(true)}
             onError={finishIntro}
           />
         </div>
-        <h1 id="welcome-screen-title" className="welcome-screen__title">BUILD. BREAK. SECURE.</h1>
-        <p id="welcome-screen-subtitle" className="welcome-screen__subtitle">Welcome to Arpit&apos;s Portfolio</p>
-        <p className="welcome-screen__eyebrow">A PORTFOLIO BY ARPIT KUMAR</p>
-        <div className="welcome-screen__loading" aria-hidden="true"><span /></div>
-        <p className="welcome-screen__status" aria-live="polite">{gifLoaded ? 'Preparing the experience' : 'Loading the experience'}</p>
+        <p className="welcome-screen__eyebrow">PORTFOLIO · ARPIT KUMAR</p>
+        <h1 id="welcome-screen-title" className="welcome-screen__title">Build with purpose.<br /><span>Secure by design.</span></h1>
+        <p id="welcome-screen-subtitle" className="welcome-screen__subtitle">Software engineering, cybersecurity, and ideas built for the real world.</p>
+        <div className="welcome-screen__actions">
+          <button className="welcome-screen__enter" type="button" onClick={finishIntro}>
+            Explore portfolio <span aria-hidden="true">↓</span>
+          </button>
+          <span className="welcome-screen__availability"><i /> Available for opportunities</span>
+        </div>
+        <p className="welcome-screen__status" aria-live="polite">{mascotLoaded ? 'Welcome in' : 'Loading portfolio'}</p>
       </div>
       <button
         ref={skipButtonRef}
@@ -155,7 +160,7 @@ export const WelcomeScreen: React.FC = () => {
         onClick={finishIntro}
         aria-label="Skip the welcome intro"
       >
-        Skip Intro <span aria-hidden="true">↗</span>
+        Skip <span aria-hidden="true">↗</span>
       </button>
     </div>
   );
