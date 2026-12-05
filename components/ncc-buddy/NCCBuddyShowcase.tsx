@@ -1,21 +1,7 @@
-import React, { useState } from 'react'
-import Image from 'next/image'
+import React from 'react'
 import { ExternalLink, ArrowRight, MapPin, Calendar, Shield, Smartphone, Users, Bell, QrCode } from 'lucide-react'
-import ImageModal from '../ui/ImageModal'
-
-const screenshots = [
-  { src: '/assets/images/ncc-1.jpeg', alt: 'Event scheduling dashboard' },
-  { src: '/assets/images/ncc-2.jpeg', alt: 'QR-based attendance tracking' },
-  { src: '/assets/images/ncc-3.jpeg', alt: 'SOS emergency button' },
-  { src: '/assets/images/ncc-4.jpeg', alt: 'Location sharing interface' },
-]
 
 export default function NCCBuddyShowcase() {
-  const [modalImage, setModalImage] = useState<{ src: string; alt: string } | null>(null)
-
-  const openModal = (src: string, alt: string) => setModalImage({ src, alt })
-  const closeModal = () => setModalImage(null)
-
   return (
     <section className="ncc-buddy-showcase min-h-screen bg-background text-text-primary">
       {/* Hero */}
@@ -368,32 +354,6 @@ export default function NCCBuddyShowcase() {
           </div>
         </section>
 
-        {/* Screenshots */}
-        <section>
-          <h2 className="text-3xl font-bold mb-6">Screenshots</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {screenshots.map((screenshot, index) => (
-              <button
-                key={index}
-                onClick={() => openModal(screenshot.src, screenshot.alt)}
-                className="relative aspect-video rounded-xl overflow-hidden border border-border hover:border-primary transition-colors group"
-              >
-                <Image
-                  src={screenshot.src}
-                  alt={screenshot.alt}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-                  <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity text-sm font-medium">
-                    Click to enlarge
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
-
         {/* Tech Stack */}
         <section>
           <h2 className="text-3xl font-bold mb-6">Tech Stack</h2>
@@ -630,13 +590,6 @@ export default function NCCBuddyShowcase() {
         </section>
       </div>
 
-      {modalImage && (
-        <ImageModal
-          src={modalImage.src}
-          alt={modalImage.alt}
-          onClose={closeModal}
-        />
-      )}
     </section>
   )
 }
