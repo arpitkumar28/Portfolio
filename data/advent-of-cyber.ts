@@ -1,0 +1,158 @@
+export type AdventCategory =
+  | 'SOC & Blue Team'
+  | 'Malware & Identity'
+  | 'Linux & OSINT'
+  | 'AI Security'
+  | 'Web Security'
+  | 'Backend & Networking';
+
+export type AdventRoom = {
+  day: number;
+  title: string;
+  category: AdventCategory;
+  summary: string;
+  topics: string[];
+  image?: string;
+};
+
+export type LabCollection = {
+  id: string;
+  platform: string;
+  series: string;
+  totalRooms: number;
+  rooms: AdventRoom[];
+};
+
+// One source of truth for completed rooms. Add new rooms here as they are finished.
+const adventRooms: AdventRoom[] = [
+  {
+    day: 1,
+    title: "Who's Home?",
+    category: 'SOC & Blue Team',
+    summary: 'Review Windows security events to identify users and activity on a system.',
+    topics: ['Windows Security', 'User Enumeration', 'Event Logs'],
+  },
+  {
+    day: 2,
+    title: 'Key Under the Mat',
+    category: 'Malware & Identity',
+    summary: 'Explore how weak password practices and credential reuse expose accounts.',
+    topics: ['Password Security', 'Credential Stuffing', 'MFA'],
+    image: '/assets/images/advent-of-cyber/day-02.png',
+  },
+  {
+    day: 3,
+    title: 'Gone Phishing',
+    category: 'Malware & Identity',
+    summary: 'Investigate phishing techniques and the signals that help identify suspicious email.',
+    topics: ['Phishing', 'Email Security', 'Social Engineering'],
+    image: '/assets/images/advent-of-cyber/day-03.png',
+  },
+  {
+    day: 4,
+    title: '/home Alone',
+    category: 'Linux & OSINT',
+    summary: 'Use Linux command-line tools to inspect system services and shell environments.',
+    topics: ['Linux CLI', 'System Services', 'Bash'],
+  },
+  {
+    day: 5,
+    title: 'Open House',
+    category: 'Linux & OSINT',
+    summary: 'Practice open-source research, website reconnaissance, and document metadata review.',
+    topics: ['OSINT', 'Website Recon', 'PDF Metadata'],
+    image: '/assets/images/advent-of-cyber/day-05.png',
+  },
+  {
+    day: 6,
+    title: 'hLLM Alone',
+    category: 'AI Security',
+    summary: 'Build an understanding of large language models and their security considerations.',
+    topics: ['LLMs', 'AI Concepts', 'AI Security'],
+    image: '/assets/images/advent-of-cyber/day-06.png',
+  },
+  {
+    day: 7,
+    title: 'Home (Page) Alone',
+    category: 'Web Security',
+    summary: 'Connect frontend fundamentals with the DNS and HTTP behaviour behind a web page.',
+    topics: ['HTML', 'CSS', 'JavaScript', 'DNS', 'HTTP'],
+    image: '/assets/images/advent-of-cyber/day-07.png',
+  },
+  {
+    day: 8,
+    title: 'Behind Every Door',
+    category: 'Web Security',
+    summary: 'Enumerate web paths and discover exposed content with directory discovery tools.',
+    topics: ['Gobuster', 'Directory Enumeration', 'Web Recon'],
+    image: '/assets/images/advent-of-cyber/day-08.png',
+  },
+  {
+    day: 9,
+    title: 'Next Door Neighbour',
+    category: 'Web Security',
+    summary: 'Study insecure direct object references and the access-control checks that prevent them.',
+    topics: ['IDOR', 'Access Control', 'Enumeration'],
+    image: '/assets/images/advent-of-cyber/day-09.png',
+  },
+  {
+    day: 10,
+    title: 'Let Myself In',
+    category: 'Web Security',
+    summary: 'Examine SQL injection in authentication flows and how prepared statements reduce risk.',
+    topics: ['SQL Injection', 'Authentication', 'Prepared Statements'],
+    image: '/assets/images/advent-of-cyber/day-10.png',
+  },
+  {
+    day: 11,
+    title: 'Say the Magic Words',
+    category: 'AI Security',
+    summary: 'Explore prompt injection, input filtering, and security boundaries around LLMs.',
+    topics: ['Prompt Injection', 'LLM Security', 'Input Filtering'],
+    image: '/assets/images/advent-of-cyber/day-11.png',
+  },
+  {
+    day: 12,
+    title: 'Last Cookie Standing',
+    category: 'Backend & Networking',
+    summary: 'Investigate race conditions and atomic operations in concurrent backend workflows.',
+    topics: ['Race Conditions', 'Python', 'Atomic Operations'],
+    image: '/assets/images/advent-of-cyber/day-12.png',
+  },
+  {
+    day: 13,
+    title: 'Neighbourhood Watch',
+    category: 'SOC & Blue Team',
+    summary: 'Work through SOC alert triage concepts using SIEM-oriented investigation skills.',
+    topics: ['SOC', 'SIEM', 'Alert Triage'],
+    image: '/assets/images/advent-of-cyber/day-13.png',
+  },
+  {
+    day: 14,
+    title: 'The Pickpocket',
+    category: 'Malware & Identity',
+    summary: 'Learn about information stealers and practical account protections including MFA.',
+    topics: ['Info Stealers', 'Password Managers', 'MFA'],
+    image: '/assets/images/advent-of-cyber/day-14.png',
+  },
+];
+
+export const adventCollection: LabCollection = {
+  id: 'tryhackme-advent-of-cyber-2026',
+  platform: 'TryHackMe',
+  series: 'Advent of Cyber 2026',
+  totalRooms: 24,
+  rooms: adventRooms,
+};
+
+export const adventCategories: AdventCategory[] = [
+  'SOC & Blue Team',
+  'Malware & Identity',
+  'Linux & OSINT',
+  'AI Security',
+  'Web Security',
+  'Backend & Networking',
+];
+
+export const getRoomWriteupUrl = (day: number) =>
+  `https://github.com/arpitkumar28/Advent-of-Cyber-2026/blob/main/day-${String(day).padStart(2, '0')}/index.md`;

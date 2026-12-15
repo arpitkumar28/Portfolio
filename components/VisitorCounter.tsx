@@ -8,6 +8,8 @@ export const VisitorCounter: React.FC = () => {
 
   useEffect(() => {
     let active = true;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 5_000);
     const VISITOR_KEY = 'portfolio-anonymous-visitor-id';
 
     const loadCount = async () => {
@@ -24,14 +26,13 @@ export const VisitorCounter: React.FC = () => {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ visitorId }),
+          signal: controller.signal,
         });
 
         const data: { count?: number } = await response.json();
 
         if (active && response.ok && typeof data.count === 'number' && Number.isSafeInteger(data.count) && data.count >= 0) {
           setVisits(data.count.toLocaleString());
-        } else if (active) {
-          setVisits(response.status === 503 ? 'Unavailable' : '—');
         }
       } catch {
         if (active) setVisits('—');
@@ -39,7 +40,11 @@ export const VisitorCounter: React.FC = () => {
     };
 
     loadCount();
-    return () => { active = false; };
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
   }, []);
 
   return (

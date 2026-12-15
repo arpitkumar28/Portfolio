@@ -681,6 +681,13 @@ html.light {
   --color-gold-border: rgba(217, 154, 39, 0.3);
 }
 
+.aoc-progress-status { color: #6ee7b7; }
+html.light .aoc-progress-status {
+  color: #087443;
+  border-color: rgb(8 116 67 / .24);
+  background-color: rgb(8 116 67 / .05);
+}
+
 html.light body {
   background:
     radial-gradient(ellipse at 88% 0%, rgb(217 154 39 / .1), transparent 35rem),

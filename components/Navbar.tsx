@@ -11,6 +11,7 @@ const navItems = [
   { name: 'About', href: '#about' },
   { name: 'Projects', href: '#projects' },
   { name: 'Cybersecurity', href: '#problem-solving-security' },
+  { name: 'Labs', href: '#advent-of-cyber' },
   { name: 'Experience', href: '#journey' },
   { name: 'Contact', href: '#contact' },
 ];
@@ -90,7 +91,13 @@ export const Navbar: React.FC = () => {
       positionMascot(activeSectionRef.current);
     };
     window.addEventListener('resize', handleResize);
-    requestAnimationFrame(() => positionMascot(initialHash && sectionIds.includes(initialHash) ? initialHash : 'home'));
+    requestAnimationFrame(() => {
+      const initialSection = initialHash && sectionIds.includes(initialHash) ? initialHash : 'home';
+      if (initialSection !== 'home') {
+        document.getElementById(initialSection)?.scrollIntoView({ block: 'start', behavior: 'auto' });
+      }
+      positionMascot(initialSection);
+    });
     scheduleActiveUpdate();
 
     return () => {
@@ -142,7 +149,7 @@ export const Navbar: React.FC = () => {
               </span>
             </a>
 
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden md:flex items-center space-x-4 xl:space-x-8">
               {navItems.map((item) => (
                 <a
                   key={item.name}

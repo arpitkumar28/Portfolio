@@ -16,6 +16,7 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import { AmbientTechBackdrop } from '@/components/ui/AmbientTechBackdrop';
 import { ExternalLink } from 'lucide-react';
 import { VisitorCounter } from '@/components/VisitorCounter';
+import { AdventOfCyber } from '@/components/AdventOfCyber';
 
 export default function Home() {
   return (
@@ -106,6 +107,7 @@ export default function Home() {
             <Achievements />
             <Projects />
             <ProblemSolvingSecurity />
+            <AdventOfCyber />
             <WhatIBuild />
             <Journey />
             <Education />
@@ -131,7 +133,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
-                <div className="rounded-3xl border border-border bg-background-elevated/70 p-7"><p className="font-mono text-xs font-black uppercase tracking-[0.22em] text-text-muted">Navigate</p><div className="mt-5 grid grid-cols-2 gap-3">{[['Home','#home'],['Projects','#projects'],['About','#about'],['Contact','#contact'],['Resume','/resume.pdf'],['Education','#education']].map(([label,href]) => <a key={label} href={href} className="rounded-xl px-3 py-2 text-sm font-black text-text-muted transition-colors hover:bg-primary/10 hover:text-primary">{label}</a>)}</div></div>
+                <div className="rounded-3xl border border-border bg-background-elevated/70 p-7"><p className="font-mono text-xs font-black uppercase tracking-[0.22em] text-text-muted">Navigate</p><div className="mt-5 grid grid-cols-2 gap-3">{[['Home','#home'],['Projects','#projects'],['Cybersecurity Labs','#advent-of-cyber'],['About','#about'],['Contact','#contact'],['Resume','/resume.pdf'],['Education','#education']].map(([label,href]) => <a key={label} href={href} className="rounded-xl px-3 py-2 text-sm font-black text-text-muted transition-colors hover:bg-primary/10 hover:text-primary">{label}</a>)}</div></div>
                 <div className="rounded-3xl border border-border bg-background-elevated/70 p-7"><p className="font-mono text-xs font-black uppercase tracking-[0.22em] text-text-muted">Find me online</p><div className="mt-5 space-y-2">{[['GitHub','https://github.com/arpitkumar28'],['LinkedIn','https://www.linkedin.com/in/arpitkumar0211'],['X / Twitter','https://x.com/Arpit_patel28']].map(([label,href]) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-black text-text-muted transition-colors hover:bg-primary/10 hover:text-primary">{label}<ExternalLink className="h-4 w-4" /></a>)}</div></div>
               </div>
             </div>
