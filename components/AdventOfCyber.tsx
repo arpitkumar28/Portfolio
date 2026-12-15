@@ -36,6 +36,7 @@ function RoomCard({ room, isLatest }: { room: AdventRoom; isLatest: boolean }) {
 
   return (
     <article
+      id={`aoc-day-${room.day}`}
       className={`group flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-background-card transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-within:border-primary/60 focus-within:shadow-lg focus-within:shadow-primary/10 ${
         isLatest ? 'border-primary/55 shadow-lg shadow-primary/10' : 'border-border hover:border-primary/45'
       }`}
@@ -216,6 +217,23 @@ export const AdventOfCyber: React.FC = () => {
                 TryHackMe Profile <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
+
+            <nav aria-label="Jump to a completed Advent of Cyber day" className="mt-6 border-t border-border pt-5">
+              <p className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-text-muted">Jump to a completed day</p>
+              <ol className="grid grid-cols-7 gap-2 sm:grid-cols-14">
+                {rooms.map((room) => (
+                  <li key={room.day}>
+                    <a
+                      href={`#aoc-day-${room.day}`}
+                      aria-label={`Jump to Day ${String(room.day).padStart(2, '0')}: ${room.title}`}
+                      className={`flex min-h-10 items-center justify-center rounded-lg border font-mono text-xs font-black transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-card ${room.day === latestRoom?.day ? 'border-primary/55 bg-primary/10 text-primary hover:bg-primary/20' : 'border-border bg-background-elevated/65 text-text-muted hover:border-primary/45 hover:text-text-primary'}`}
+                    >
+                      {String(room.day).padStart(2, '0')}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
           </div>
         </section>
 
