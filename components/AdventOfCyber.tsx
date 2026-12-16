@@ -5,12 +5,15 @@ import {
   ArrowUpRight,
   BookOpen,
   Check,
+  ChevronDown,
+  ChevronUp,
   ExternalLink,
   Search,
   ShieldCheck,
   X,
 } from 'lucide-react';
 import {
+  adventSideQuests,
   adventCategories,
   adventCollection,
   getRoomWriteupUrl,
@@ -110,8 +113,20 @@ export const AdventOfCyber: React.FC = () => {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<AdventCategory | 'All'>('All');
   const [progressReady, setProgressReady] = useState(false);
+  const [activeSideQuestId, setActiveSideQuestId] = useState<number | null>(null);
+  const [isArchiveExpanded, setIsArchiveExpanded] = useState(false);
+  const [pendingDay, setPendingDay] = useState<number | null>(null);
 
   useEffect(() => setProgressReady(true), []);
+
+  useEffect(() => {
+    if (!isArchiveExpanded || pendingDay === null) return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(`aoc-day-${pendingDay}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setPendingDay(null);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [isArchiveExpanded, pendingDay]);
 
   const { rooms, platform, series, totalRooms } = adventCollection;
   const completedCount = rooms.length;
@@ -120,6 +135,8 @@ export const AdventOfCyber: React.FC = () => {
     ? Math.round((completedCount / totalRooms) * 1000) / 10
     : 0;
   const latestRoom = getLatestRoom(rooms);
+  const activeSideQuest = adventSideQuests.find((sideQuest) => sideQuest.id === activeSideQuestId);
+  const sideQuestPoints = adventSideQuests.reduce((total, sideQuest) => total + sideQuest.points, 0);
 
   const filteredRooms = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase();
@@ -138,6 +155,12 @@ export const AdventOfCyber: React.FC = () => {
   }, [activeCategory, query, rooms]);
 
   const hasActiveFilters = query.trim().length > 0 || activeCategory !== 'All';
+  const jumpToDay = (day: number) => {
+    setQuery('');
+    setActiveCategory('All');
+    setPendingDay(day);
+    setIsArchiveExpanded(true);
+  };
   const clearFilters = () => {
     setQuery('');
     setActiveCategory('All');
@@ -237,30 +260,101 @@ export const AdventOfCyber: React.FC = () => {
               <ol className="grid grid-cols-7 gap-2 sm:grid-cols-14">
                 {rooms.map((room) => (
                   <li key={room.day}>
-                    <a
-                      href={`#aoc-day-${room.day}`}
+                    <button
+                      type="button"
+                      onClick={() => jumpToDay(room.day)}
                       aria-label={`Jump to Day ${String(room.day).padStart(2, '0')}: ${room.title}`}
                       className={`flex min-h-10 items-center justify-center rounded-lg border font-mono text-xs font-black transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-card ${room.day === latestRoom?.day ? 'border-primary/55 bg-primary/10 text-primary hover:bg-primary/20' : 'border-border bg-background-elevated/65 text-text-muted hover:border-primary/45 hover:text-text-primary'}`}
                     >
                       {String(room.day).padStart(2, '0')}
-                    </a>
+                    </button>
                   </li>
                 ))}
               </ol>
             </nav>
+
+            <section aria-labelledby="aoc-sidequests-title" className="mt-5 rounded-2xl border border-primary/20 bg-background-elevated/45 p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h4 id="aoc-sidequests-title" className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-primary sm:text-xs">Cypher Creek SideQuests</h4>
+                  <p className="mt-1 text-xs text-text-muted">One side-quest series · all six investigations completed</p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/5 px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-emerald-300">
+                  <Check className="h-3 w-3" aria-hidden="true" /> 6 / 6 · {sideQuestPoints} pts
+                </span>
+              </div>
+
+              <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6" role="group" aria-label="Choose an Advent of Cyber side quest">
+                {adventSideQuests.map((sideQuest) => {
+                  const selected = activeSideQuestId === sideQuest.id;
+                  return (
+                    <button
+                      key={sideQuest.id}
+                      type="button"
+                      aria-pressed={selected}
+                      aria-label={`SQ${sideQuest.id}: ${sideQuest.title}`}
+                      onClick={() => setActiveSideQuestId(selected ? null : sideQuest.id)}
+                      className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border px-3 py-2 font-mono text-xs font-black transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-card ${selected ? 'border-primary/60 bg-primary/10 text-primary' : 'border-border bg-background-card/70 text-text-muted hover:border-primary/45 hover:text-text-primary'}`}
+                    >
+                      <span>SQ{sideQuest.id}</span>
+                      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    </button>
+                  );
+                })}
+              </div>
+
+              {activeSideQuest && (
+                <article className="mt-4 flex flex-col gap-3 rounded-xl border border-border bg-background-card/80 p-3 sm:flex-row sm:items-center sm:gap-4 sm:p-4">
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-border bg-[#080B10]">
+                    <Image src={activeSideQuest.image} alt="" aria-hidden="true" fill sizes="64px" className="object-contain p-1" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="font-mono text-[10px] font-black uppercase tracking-[0.12em] text-primary">SQ{activeSideQuest.id}</span>
+                      <h5 className="text-sm font-black text-text-primary">{activeSideQuest.title}</h5>
+                      <span className="font-mono text-[10px] font-bold text-text-subtle">{activeSideQuest.points} pts · {activeSideQuest.completion}</span>
+                    </div>
+                    <p className="mt-1 font-mono text-[10px] font-bold text-text-muted">{activeSideQuest.focus}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-text-muted">{activeSideQuest.summary}</p>
+                  </div>
+                  <div className="flex shrink-0 flex-wrap gap-2 sm:flex-col">
+                    <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-border px-3 py-2 text-[11px] font-bold text-text-primary transition hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      GitHub <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                    <a href={activeSideQuest.roomUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-[11px] font-black text-[#17120A] transition hover:bg-[#F4CC78] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      TryHackMe <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              )}
+            </section>
           </div>
         </section>
 
-        <section aria-labelledby="aoc-archive-title" className="mt-14 md:mt-16">
-          <div className="mb-7 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <section aria-labelledby="aoc-archive-title" className="mt-8 md:mt-10">
+          <div className="flex flex-col gap-4 rounded-2xl border border-border bg-background-card/75 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
             <div>
               <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-primary">The room archive</p>
-              <h3 id="aoc-archive-title" className="mt-2 text-2xl font-black tracking-tight text-text-primary sm:text-3xl">{completedCount} rooms. Real practice.</h3>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-muted">Search by title, day, topic, or skill, or narrow the collection by practice area.</p>
+              <h3 id="aoc-archive-title" className="mt-1 text-xl font-black tracking-tight text-text-primary sm:text-2xl">{completedCount} daily rooms</h3>
+              <p className="mt-1 text-sm text-text-muted">Browse room write-ups by day, topic, or skill.</p>
             </div>
-                <p className="font-mono text-xs font-bold text-text-muted" aria-live="polite" aria-atomic="true">Showing <span className="text-primary">{filteredRooms.length}</span> of {completedCount} completed rooms</p>
+            <button
+              type="button"
+              aria-expanded={isArchiveExpanded}
+              aria-controls="aoc-room-archive"
+              onClick={() => setIsArchiveExpanded((expanded) => !expanded)}
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-primary/35 bg-primary/5 px-4 py-2.5 text-sm font-black text-primary transition hover:border-primary/60 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              {isArchiveExpanded ? 'Hide daily archive' : `Browse ${completedCount} daily rooms`}
+              {isArchiveExpanded ? <ChevronUp className="h-4 w-4" aria-hidden="true" /> : <ChevronDown className="h-4 w-4" aria-hidden="true" />}
+            </button>
           </div>
 
+          {isArchiveExpanded && <div id="aoc-room-archive" className="mt-5">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-text-muted">Search by title, day, topic, or skill, or narrow the collection by practice area.</p>
+            <p className="font-mono text-xs font-bold text-text-muted" aria-live="polite" aria-atomic="true">Showing <span className="text-primary">{filteredRooms.length}</span> of {completedCount} completed rooms</p>
+          </div>
           <div className="rounded-2xl border border-border bg-background-card/75 p-4 sm:p-5">
             <label htmlFor="aoc-room-search" className="sr-only">Search rooms by day, name, topic, or skill</label>
             <div className="relative">
@@ -310,6 +404,7 @@ export const AdventOfCyber: React.FC = () => {
               <button type="button" onClick={clearFilters} className="mt-5 inline-flex min-h-10 items-center justify-center rounded-lg border border-primary/35 px-4 py-2 text-sm font-bold text-primary transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Clear filters</button>
             </div>
           )}
+          </div>}
         </section>
       </div>
     </Section>
