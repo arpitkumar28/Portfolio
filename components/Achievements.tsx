@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Box, Cloud, Gamepad2, Pause, Play, ShieldCheck, Trophy } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Box, Cloud, Gamepad2, Pause, Play, Quote, ShieldCheck, Trophy } from 'lucide-react';
 import { Section } from './ui/Section';
 
 type Achievement = {
@@ -65,6 +65,16 @@ const achievements: Achievement[] = [
     detail: 'Hands-on practice includes Hack The Box and TryHackMe, alongside continued study of security fundamentals.',
     icon: BookOpen,
     tags: ['Networking', 'Linux', 'Web security'],
+  },
+  {
+    title: 'SQ6: The Matryoshka',
+    label: 'Reader feedback · Advent of Cyber 2026',
+    summary: '“Your write-up finally helped me understand what I was missing and complete the challenge.”',
+    detail: 'Dzmitry Shypilau shared this after using the SQ6 GitHub write-up to finish the TryHackMe room.',
+    icon: Quote,
+    href: '/#advent-of-cyber',
+    linkLabel: 'Explore Advent of Cyber',
+    tags: ['SQ6 · The Matryoshka', 'TryHackMe', 'Community feedback'],
   },
 ];
 
