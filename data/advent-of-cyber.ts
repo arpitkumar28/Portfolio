@@ -4,7 +4,8 @@ export type AdventCategory =
   | 'Linux & OSINT'
   | 'AI Security'
   | 'Web Security'
-  | 'Backend & Networking';
+  | 'Backend & Networking'
+  | 'Network Traffic Analysis';
 
 export type AdventRoom = {
   day: number;
@@ -13,6 +14,7 @@ export type AdventRoom = {
   summary: string;
   topics: string[];
   image?: string;
+  bannerImage?: string;
 };
 
 export type LabCollection = {
@@ -135,6 +137,15 @@ const adventRooms: AdventRoom[] = [
     topics: ['Info Stealers', 'Password Managers', 'MFA'],
     image: '/assets/images/advent-of-cyber/day-14.png',
   },
+  {
+    day: 15,
+    title: 'Who Turned Out the Lights?',
+    category: 'Network Traffic Analysis',
+    summary: 'Investigate a blackout through Wireshark by filtering HTTP traffic, following streams, and uncovering suspicious authentication and requests.',
+    topics: ['Wireshark', 'PCAP Analysis', 'HTTP', 'Basic Authentication', 'SOC'],
+    image: '/assets/images/advent-of-cyber/day-15.png',
+    bannerImage: '/assets/images/advent-of-cyber/day-15-banner.png',
+  },
 ];
 
 export const adventCollection: LabCollection = {
@@ -152,6 +163,7 @@ export const adventCategories: AdventCategory[] = [
   'AI Security',
   'Web Security',
   'Backend & Networking',
+  'Network Traffic Analysis',
 ];
 
 export const getRoomWriteupUrl = (day: number) =>
