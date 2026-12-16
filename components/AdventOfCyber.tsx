@@ -26,6 +26,21 @@ import { GitHubIcon } from '@/components/ui/SocialIcons';
 const githubUrl = 'https://github.com/arpitkumar28/Advent-of-Cyber-2026';
 const liveWriteupsUrl = 'https://arpitkumar28.github.io/Advent-of-Cyber-2026/';
 const tryHackMeUrl = 'https://tryhackme.com/p/ArpitKumar28';
+const roomSearchIndex = new Map(
+  adventCollection.rooms.map((room) => [
+    room.day,
+    [
+      `day ${room.day}`,
+      String(room.day).padStart(2, '0'),
+      room.title,
+      room.category,
+      room.summary,
+      ...room.topics,
+    ].join(' ').toLowerCase(),
+  ]),
+);
+const sideQuestById = new Map(adventSideQuests.map((sideQuest) => [sideQuest.id, sideQuest]));
+const sideQuestPoints = adventSideQuests.reduce((total, sideQuest) => total + sideQuest.points, 0);
 
 function getLatestRoom(rooms: AdventRoom[]) {
   return rooms.reduce<AdventRoom | null>(
@@ -135,22 +150,13 @@ export const AdventOfCyber: React.FC = () => {
     ? Math.round((completedCount / totalRooms) * 1000) / 10
     : 0;
   const latestRoom = getLatestRoom(rooms);
-  const activeSideQuest = adventSideQuests.find((sideQuest) => sideQuest.id === activeSideQuestId);
-  const sideQuestPoints = adventSideQuests.reduce((total, sideQuest) => total + sideQuest.points, 0);
+  const activeSideQuest = activeSideQuestId === null ? undefined : sideQuestById.get(activeSideQuestId);
 
   const filteredRooms = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase();
+    const normalizedQuery = query.trim().toLowerCase();
     return rooms.filter((room) => {
       const matchesCategory = activeCategory === 'All' || room.category === activeCategory;
-      const searchableText = [
-        `day ${room.day}`,
-        String(room.day).padStart(2, '0'),
-        room.title,
-        room.category,
-        room.summary,
-        ...room.topics,
-      ].join(' ').toLocaleLowerCase();
-      return matchesCategory && (!normalizedQuery || searchableText.includes(normalizedQuery));
+      return matchesCategory && (!normalizedQuery || roomSearchIndex.get(room.day)?.includes(normalizedQuery));
     });
   }, [activeCategory, query, rooms]);
 
