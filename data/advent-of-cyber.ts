@@ -15,6 +15,7 @@ export type AdventRoom = {
   topics: string[];
   image?: string;
   bannerImage?: string;
+  videoUrl?: string;
 };
 
 export type LabCollection = {
@@ -229,6 +230,16 @@ const adventRooms: AdventRoom[] = [
     topics: ['Wireshark', 'PCAP Analysis', 'HTTP', 'Basic Authentication', 'SOC'],
     image: '/assets/images/advent-of-cyber/day-15.png',
     bannerImage: '/assets/images/advent-of-cyber/day-15-banner.png',
+  },
+  {
+    day: 16,
+    title: 'Footprints in the Snow',
+    category: 'SOC & Blue Team',
+    summary: 'Investigate an SSH brute-force incident in Linux authentication logs and trace the attacker, targeted accounts, and successful login.',
+    topics: ['SSH', 'Linux Auth Logs', 'Brute-Force Detection', 'Incident Timeline', 'SOC'],
+    image: '/assets/images/advent-of-cyber/day-16.png',
+    bannerImage: '/assets/images/advent-of-cyber/day-16-banner.png',
+    videoUrl: 'https://youtu.be/TDwmg2FkGJI',
   },
 ];
 
