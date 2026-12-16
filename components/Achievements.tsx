@@ -66,16 +66,6 @@ const achievements: Achievement[] = [
     icon: BookOpen,
     tags: ['Networking', 'Linux', 'Web security'],
   },
-  {
-    title: 'SQ6: The Matryoshka',
-    label: 'Reader feedback · Advent of Cyber 2026',
-    summary: '“Your write-up finally helped me understand what I was missing and complete the challenge.”',
-    detail: 'Dzmitry Shypilau shared this after using the SQ6 GitHub write-up to finish the TryHackMe room.',
-    icon: Quote,
-    href: '/#advent-of-cyber',
-    linkLabel: 'Explore Advent of Cyber',
-    tags: ['SQ6 · The Matryoshka', 'TryHackMe', 'Community feedback'],
-  },
 ];
 
 export const Achievements: React.FC = () => {
@@ -217,6 +207,26 @@ export const Achievements: React.FC = () => {
             <button key={achievement.title} type="button" onClick={() => showSlide(index)} aria-label={`Show ${achievement.title}`} aria-current={index === activeIndex ? 'true' : undefined} className={`h-2.5 rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${index === activeIndex ? 'w-8 bg-primary' : 'w-2.5 bg-text-subtle/50 hover:bg-primary/60'}`} />
           ))}
         </div>
+
+        <section aria-labelledby="reader-feedback-title" className="relative mt-10 overflow-hidden rounded-2xl border border-primary/35 bg-gradient-to-br from-primary/[0.09] via-background-card to-background-card shadow-xl shadow-primary/[0.04]">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-20 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
+          <div className="relative grid gap-5 p-5 sm:p-7 md:grid-cols-[auto_1fr_auto] md:items-center md:gap-7">
+            <span className="grid h-12 w-12 place-items-center rounded-2xl border border-primary/30 bg-primary/10 text-primary sm:h-14 sm:w-14">
+              <Quote className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-primary">Community recognition · Advent of Cyber 2026</p>
+              <h3 id="reader-feedback-title" className="mt-2 text-xl font-black tracking-tight text-text-primary sm:text-2xl">A write-up that helped another learner finish</h3>
+              <blockquote className="mt-3 max-w-3xl text-base font-semibold leading-relaxed text-text-secondary sm:text-lg">
+                “Your write-up finally helped me understand what I was missing and complete the challenge.”
+              </blockquote>
+              <p className="mt-3 text-sm font-black text-text-primary">Dzmitry Shypilau <span className="font-medium text-text-muted">· TryHackMe learner, SQ6: The Matryoshka</span></p>
+            </div>
+            <Link href="/#advent-of-cyber" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-black text-background transition hover:-translate-y-0.5 hover:bg-[#F4CC78] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+              View the write-up <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
       </div>
     </Section>
   );
