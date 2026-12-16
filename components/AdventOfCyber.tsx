@@ -42,14 +42,28 @@ function RoomCard({ room, isLatest }: { room: AdventRoom; isLatest: boolean }) {
       }`}
     >
       <div className="relative isolate h-40 overflow-hidden bg-[#080B10]">
+        {room.bannerImage && (
+          <div className="absolute inset-x-0 top-0 h-12">
+            <Image
+              src={room.bannerImage}
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
+              className="object-contain object-top px-2 pt-1"
+            />
+          </div>
+        )}
         {room.image ? (
-          <Image
-            src={room.image}
-            alt={`Advent of Cyber Day ${String(room.day).padStart(2, '0')} artwork`}
-            fill
-            sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
-            className="object-contain p-2 transition-transform duration-500 group-hover:scale-[1.04]"
-          />
+          <div className={`absolute inset-x-0 bottom-0 ${room.bannerImage ? 'top-12' : 'top-0'}`}>
+            <Image
+              src={room.image}
+              alt={`Advent of Cyber Day ${String(room.day).padStart(2, '0')} artwork`}
+              fill
+              sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
+              className="object-contain p-2 transition-transform duration-500 group-hover:scale-[1.04]"
+            />
+          </div>
         ) : (
           <div aria-hidden="true" className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_50%_35%,rgba(232,184,91,.16),transparent_46%),linear-gradient(135deg,#10151d,#080b10)]">
             <ShieldCheck className="h-12 w-12 text-primary/65" strokeWidth={1.2} />
@@ -241,7 +255,7 @@ export const AdventOfCyber: React.FC = () => {
           <div className="mb-7 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-primary">The room archive</p>
-              <h3 id="aoc-archive-title" className="mt-2 text-2xl font-black tracking-tight text-text-primary sm:text-3xl">Fourteen rooms. Real practice.</h3>
+              <h3 id="aoc-archive-title" className="mt-2 text-2xl font-black tracking-tight text-text-primary sm:text-3xl">{completedCount} rooms. Real practice.</h3>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-muted">Search by title, day, topic, or skill, or narrow the collection by practice area.</p>
             </div>
                 <p className="font-mono text-xs font-bold text-text-muted" aria-live="polite" aria-atomic="true">Showing <span className="text-primary">{filteredRooms.length}</span> of {completedCount} completed rooms</p>
