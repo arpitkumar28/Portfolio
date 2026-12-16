@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Box, Cloud, Gamepad2, Pause, Play, Quote, ShieldCheck, Trophy } from 'lucide-react';
@@ -210,21 +211,37 @@ export const Achievements: React.FC = () => {
 
         <section aria-labelledby="reader-feedback-title" className="relative mt-10 overflow-hidden rounded-2xl border border-primary/35 bg-gradient-to-br from-primary/[0.09] via-background-card to-background-card shadow-xl shadow-primary/[0.04]">
           <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-20 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
-          <div className="relative grid gap-5 p-5 sm:p-7 md:grid-cols-[auto_1fr_auto] md:items-center md:gap-7">
-            <span className="grid h-12 w-12 place-items-center rounded-2xl border border-primary/30 bg-primary/10 text-primary sm:h-14 sm:w-14">
-              <Quote className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
-            </span>
+          <div className="relative grid gap-6 p-5 sm:p-7 md:grid-cols-[minmax(0,1fr)_minmax(280px,.82fr)] md:items-center md:gap-8">
             <div>
-              <p className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-primary">Community recognition · Advent of Cyber 2026</p>
-              <h3 id="reader-feedback-title" className="mt-2 text-xl font-black tracking-tight text-text-primary sm:text-2xl">A write-up that helped another learner finish</h3>
-              <blockquote className="mt-3 max-w-3xl text-base font-semibold leading-relaxed text-text-secondary sm:text-lg">
+              <div className="flex items-start gap-4">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-primary/30 bg-primary/10 text-primary sm:h-14 sm:w-14">
+                  <Quote className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-primary">Community recognition · Advent of Cyber 2026</p>
+                  <h3 id="reader-feedback-title" className="mt-2 text-xl font-black tracking-tight text-text-primary sm:text-2xl">A write-up that helped another learner finish</h3>
+                </div>
+              </div>
+              <blockquote className="mt-5 border-l-2 border-primary/50 pl-4 text-base font-semibold leading-relaxed text-text-secondary sm:text-lg">
                 “Your write-up finally helped me understand what I was missing and complete the challenge.”
               </blockquote>
-              <p className="mt-3 text-sm font-black text-text-primary">Dzmitry Shypilau <span className="font-medium text-text-muted">· TryHackMe learner, SQ6: The Matryoshka</span></p>
+              <p className="mt-4 text-sm font-black text-text-primary">Dzmitry Shypilau <span className="font-medium text-text-muted">· TryHackMe learner, SQ6: The Matryoshka</span></p>
+              <Link href="/#advent-of-cyber" className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-black text-background transition hover:-translate-y-0.5 hover:bg-[#F4CC78] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                View the write-up <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
-            <Link href="/#advent-of-cyber" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-black text-background transition hover:-translate-y-0.5 hover:bg-[#F4CC78] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-              View the write-up <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <a href="/assets/images/community/dzmitry-sq6-feedback.png" target="_blank" rel="noopener noreferrer" aria-label="Open the original SQ6 reader feedback screenshot">
+              <figure className="group relative mx-auto aspect-[758/744] w-full max-w-[420px] overflow-hidden rounded-xl border border-border bg-white shadow-lg shadow-black/10 transition hover:border-primary/45 md:max-w-none">
+                <Image
+                  src="/assets/images/community/dzmitry-sq6-feedback.png"
+                  alt="LinkedIn message from Dzmitry Shypilau thanking Arpit for the SQ6: The Matryoshka GitHub write-up and saying it helped him complete the challenge."
+                  fill
+                  sizes="(max-width: 767px) 100vw, 42vw"
+                  className="object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                />
+              </figure>
+              <span className="mt-2 block text-center text-xs font-semibold text-text-muted">Original reader message · Open full image</span>
+            </a>
           </div>
         </section>
       </div>
