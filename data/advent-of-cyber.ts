@@ -239,7 +239,7 @@ const adventRooms: AdventRoom[] = [
     topics: ['SSH', 'Linux Auth Logs', 'Brute-Force Detection', 'Incident Timeline', 'SOC'],
     image: '/assets/images/advent-of-cyber/day-16.png',
     bannerImage: '/assets/images/advent-of-cyber/day-16-banner.png',
-    videoUrl: 'https://youtu.be/TDwmg2FkGJI',
+    videoUrl: 'https://youtu.be/69z4FalrdSE',
   },
 ];
 
