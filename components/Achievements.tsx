@@ -8,6 +8,18 @@ import { Section } from './ui/Section';
 
 const achievements = [
   {
+    title: 'Advent of Cyber 2026 — Day 15',
+    label: 'TryHackMe · Network Traffic Analysis',
+    summary: 'Completed “Who Turned Out the Lights?” by investigating the Wareville blackout with Wireshark.',
+    detail: 'Analysed PCAPNG captures, filtered HTTP traffic, followed request streams, and identified suspicious authentication and network activity.',
+    icon: ShieldCheck,
+    image: '/assets/images/advent-of-cyber/day-15.png',
+    imageAlt: 'Advent of Cyber Day 15 artwork showing a magnifying glass inspecting a blue ornament',
+    href: '/#advent-of-cyber',
+    linkLabel: 'Explore cybersecurity labs',
+    tags: ['15 / 24 challenges', 'Wireshark', 'PCAP forensics', 'SOC investigations'],
+  },
+  {
     title: 'HTB Season 12 — Aero',
     label: 'Hack The Box · Holo Tier',
     summary: 'Completed all nine seasonal machines across Linux and Windows, from Easy to Insane.',
@@ -154,7 +166,7 @@ export const Achievements: React.FC = () => {
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary"><ActiveIcon className="h-5 w-5" aria-hidden="true" /></span>
                     <p className="truncate font-mono text-[9px] font-black uppercase tracking-[0.14em] text-primary sm:text-[10px]">{active.label}</p>
                   </div>
-                  {activeIndex === 0 && <div className="htb-season-loop" aria-label="Nine of nine Season 12 machines completed"><span className="htb-season-loop-orbit" /><Box className="htb-season-loop-cube" aria-hidden="true" /><span className="htb-season-loop-copy">9/9 MACHINES</span></div>}
+                  {active.title === 'HTB Season 12 — Aero' && <div className="htb-season-loop" aria-label="Nine of nine Season 12 machines completed"><span className="htb-season-loop-orbit" /><Box className="htb-season-loop-cube" aria-hidden="true" /><span className="htb-season-loop-copy">9/9 MACHINES</span></div>}
                 </div>
                 <h3 className="mt-4 font-display text-2xl font-black leading-tight tracking-tight text-text-primary sm:text-3xl md:text-4xl">{active.title}</h3>
                 <p className="mt-2 max-w-xl text-sm font-bold leading-relaxed text-text-secondary sm:text-base">{active.summary}</p>
