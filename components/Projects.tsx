@@ -275,7 +275,7 @@ export const Projects: React.FC = () => {
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="font-mono text-xs font-bold uppercase tracking-wider text-primary">Selected work</p>
-          <SectionTitle className="mb-0 text-left after:mx-0">Projects</SectionTitle>
+          <SectionTitle className="mb-0 md:mb-0 text-left after:mx-0">Projects</SectionTitle>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-text-muted md:text-base">
             Selected product work and hands-on security practice. Project stages are labeled clearly, with code, demos, or case studies linked where available.
           </p>
@@ -286,7 +286,7 @@ export const Projects: React.FC = () => {
         </div>
       </div>
 
-      <div className="mb-3 mt-9 flex items-center gap-3">
+      <div className="mb-3 mt-7 flex items-center gap-3">
         <span className="h-px flex-1 bg-border" />
         <h3 className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-text-muted">Featured projects</h3>
         <span className="h-px flex-1 bg-border" />
