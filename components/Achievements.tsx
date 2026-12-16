@@ -16,94 +16,10 @@ type Achievement = {
   imageAlt?: string;
   href?: string;
   linkLabel?: string;
-  secondaryHref?: string;
-  secondaryLinkLabel?: string;
   tags: string[];
 };
 
 const achievements: Achievement[] = [
-  {
-    title: 'Advent of Cyber 2026 — Day 15',
-    label: 'TryHackMe · Network Traffic Analysis',
-    summary: 'Completed “Who Turned Out the Lights?” by investigating the Wareville blackout with Wireshark.',
-    detail: 'Analysed PCAPNG captures, filtered HTTP traffic, followed request streams, and identified suspicious authentication and network activity.',
-    icon: ShieldCheck,
-    image: '/assets/images/advent-of-cyber/day-15.png',
-    imageAlt: 'Advent of Cyber Day 15 artwork showing a magnifying glass inspecting a blue ornament',
-    href: '/#advent-of-cyber',
-    linkLabel: 'Explore cybersecurity labs',
-    tags: ['15 / 24 challenges', 'Wireshark', 'PCAP forensics', 'SOC investigations'],
-  },
-  {
-    title: 'SQ2: Box Office',
-    label: 'Advent of Cyber 2026 · Cypher Creek SideQuest',
-    summary: 'Completed the Box Office file-forensics challenge by uncovering an executable hidden inside an MP4 video.',
-    detail: 'Recovered and validated a 64-byte ELF header, reconstructed a Linux x86-64 executable, and solved its terminal puzzle. TryHackMe room completed at 100% for 30 points.',
-    icon: ShieldCheck,
-    image: '/assets/images/advent-of-cyber/sq2-box-office.png',
-    imageAlt: 'Orange and red abstract Box Office side quest artwork',
-    href: 'https://github.com/arpitkumar28/Advent-of-Cyber-2026',
-    linkLabel: 'View Advent of Cyber repository',
-    secondaryHref: 'https://tryhackme.com/room/sq2-box-office-4npjbgdt',
-    secondaryLinkLabel: 'Open TryHackMe room',
-    tags: ['MP4 forensics', 'ELF recovery', 'Binary analysis', 'Linux'],
-  },
-  {
-    title: 'SQ1: The Unwinnable Game',
-    label: 'Advent of Cyber 2026 · Cypher Creek SideQuest',
-    summary: 'Completed the five-flag boot-to-root challenge by tracing weaknesses from a web game to root on Linux.',
-    detail: 'Practised client-side HMAC analysis, command injection, Linux enumeration, deterministic password recovery, and privilege escalation. Room completed at 100% for 30 points.',
-    icon: ShieldCheck,
-    image: '/assets/images/advent-of-cyber/sq1-unwinnable-game.png',
-    imageAlt: 'Dark game arena artwork with bright orange symbols from SQ1: The Unwinnable Game',
-    href: 'https://github.com/arpitkumar28/Advent-of-Cyber-2026',
-    linkLabel: 'View Advent of Cyber repository',
-    secondaryHref: 'https://tryhackme.com/room/sq1-the-unwinnable-game-se4d',
-    secondaryLinkLabel: 'Open TryHackMe room',
-    tags: ['5 / 5 flags', 'Web security', 'Command injection', 'Linux privilege escalation'],
-  },
-  {
-    title: 'SQ3: Doctors Orders',
-    label: 'Advent of Cyber 2026 · Cypher Creek SideQuest',
-    summary: 'Completed the clinic investigation by combining OSINT with a DICOM service foothold and Linux privilege escalation.',
-    detail: 'Traced the attacker, analysed Orthanc/DICOM configuration, investigated command injection, and escalated through a vulnerable root backup task. All 3 objectives completed at 100% for 60 points.',
-    icon: ShieldCheck,
-    image: '/assets/images/advent-of-cyber/sq3-doctors-orders.png',
-    imageAlt: 'Medical mug artwork representing the Doctors Orders Cypher Creek side quest',
-    href: 'https://github.com/arpitkumar28/Advent-of-Cyber-2026',
-    linkLabel: 'View Advent of Cyber repository',
-    secondaryHref: 'https://tryhackme.com/room/sq3-doctors-orders-4dtbmvsp',
-    secondaryLinkLabel: 'Open TryHackMe room',
-    tags: ['OSINT', 'DICOM / Orthanc', 'Command injection', 'Privilege escalation'],
-  },
-  {
-    title: 'SQ4: Hand-Me-Down',
-    label: 'Advent of Cyber 2026 · Cypher Creek SideQuest',
-    summary: 'Completed a Windows reverse-engineering investigation into a suspicious device-health service.',
-    detail: 'Analysed a crash dump, investigated a LocalSystem service and debug workflow, then traced a privilege-escalation path through unsafe process-handle inheritance. Room completed at 100% for 60 points.',
-    icon: ShieldCheck,
-    image: '/assets/images/advent-of-cyber/sq4-hand-me-down.png',
-    imageAlt: 'A dark lantern lit from within, artwork for the Hand-Me-Down side quest',
-    href: 'https://github.com/arpitkumar28/Advent-of-Cyber-2026',
-    linkLabel: 'View Advent of Cyber repository',
-    secondaryHref: 'https://tryhackme.com/room/sq4-hand-me-down-t18',
-    secondaryLinkLabel: 'Open TryHackMe room',
-    tags: ['Windows reverse engineering', 'Crash dump analysis', 'Handle inheritance', 'SYSTEM'],
-  },
-  {
-    title: 'SQ5: Silent Night',
-    label: 'Advent of Cyber 2026 · Cypher Creek SideQuest',
-    summary: 'Completed a hard digital-forensics investigation across a Windows memory image and network capture.',
-    detail: 'Identified DLL side-loading, reconstructed a hidden token, investigated weak TLS, and decrypted an RC4-protected payload. Room completed at 100% for 120 points.',
-    icon: ShieldCheck,
-    image: '/assets/images/advent-of-cyber/sq5-silent-night.png',
-    imageAlt: 'A pair of red-laced shoes representing the Silent Night side quest',
-    href: 'https://github.com/arpitkumar28/Advent-of-Cyber-2026',
-    linkLabel: 'View Advent of Cyber repository',
-    secondaryHref: 'https://tryhackme.com/room/sq5-silent-night-h2rt6drm',
-    secondaryLinkLabel: 'Open TryHackMe room',
-    tags: ['Memory forensics', 'DLL side-loading', 'TLS analysis', 'RC4'],
-  },
   {
     title: 'HTB Season 12 — Aero',
     label: 'Hack The Box · Holo Tier',
@@ -259,12 +175,7 @@ export const Achievements: React.FC = () => {
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {active.tags.map((tag) => <span key={tag} className="rounded-full border border-border bg-background-elevated px-2.5 py-1 text-[9px] font-bold text-text-secondary sm:text-[10px]">{tag}</span>)}
                 </div>
-                {(active.href || active.secondaryHref) && (
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {active.href && <Link href={active.href} className="inline-flex min-h-9 w-fit items-center gap-2 rounded-lg bg-primary px-3.5 py-2 text-xs font-black text-background transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">{active.linkLabel}<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>}
-                    {active.secondaryHref && <a href={active.secondaryHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 w-fit items-center gap-2 rounded-lg border border-border bg-background-elevated px-3.5 py-2 text-xs font-bold text-text-primary transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">{active.secondaryLinkLabel}<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></a>}
-                  </div>
-                )}
+                {active.href && <Link href={active.href} className="mt-4 inline-flex w-fit items-center gap-2 rounded-lg bg-primary px-3.5 py-2 text-xs font-black text-background transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">{active.linkLabel}<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>}
               </div>
 
               <div className={`relative overflow-hidden border-t border-primary/15 bg-background-elevated md:min-h-full md:border-l md:border-t-0 ${active.title === 'Arya E-Sports Club' ? 'min-h-[190px]' : 'min-h-[150px]'}`}>

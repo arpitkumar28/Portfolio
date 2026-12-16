@@ -25,6 +25,80 @@ export type LabCollection = {
   rooms: AdventRoom[];
 };
 
+export type AdventSideQuest = {
+  id: number;
+  title: string;
+  focus: string;
+  summary: string;
+  points: number;
+  completion: string;
+  image: string;
+  roomUrl: string;
+};
+
+export const adventSideQuests: AdventSideQuest[] = [
+  {
+    id: 1,
+    title: 'The Unwinnable Game',
+    focus: 'Web security · Linux boot-to-root',
+    summary: 'Follow a client-side scoreboard flaw through command injection and privilege escalation.',
+    points: 30,
+    completion: '5 flags',
+    image: '/assets/images/advent-of-cyber/sq1-unwinnable-game.png',
+    roomUrl: 'https://tryhackme.com/room/sq1-the-unwinnable-game-se4d',
+  },
+  {
+    id: 2,
+    title: 'Box Office',
+    focus: 'File forensics · ELF recovery',
+    summary: 'Recover a hidden ELF header from an MP4 and solve the reconstructed terminal puzzle.',
+    points: 30,
+    completion: '100%',
+    image: '/assets/images/advent-of-cyber/sq2-box-office.png',
+    roomUrl: 'https://tryhackme.com/room/sq2-box-office-4npjbgdt',
+  },
+  {
+    id: 3,
+    title: 'Doctors Orders',
+    focus: 'OSINT · DICOM · privilege escalation',
+    summary: 'Trace an attacker from online clues through a vulnerable imaging service to root.',
+    points: 60,
+    completion: '3 objectives',
+    image: '/assets/images/advent-of-cyber/sq3-doctors-orders.png',
+    roomUrl: 'https://tryhackme.com/room/sq3-doctors-orders-4dtbmvsp',
+  },
+  {
+    id: 4,
+    title: 'Hand-Me-Down',
+    focus: 'Windows reverse engineering',
+    summary: 'Investigate crash dumps, a LocalSystem service, and an inherited process handle.',
+    points: 60,
+    completion: '100%',
+    image: '/assets/images/advent-of-cyber/sq4-hand-me-down.png',
+    roomUrl: 'https://tryhackme.com/room/sq4-hand-me-down-t18',
+  },
+  {
+    id: 5,
+    title: 'Silent Night',
+    focus: 'Memory · network forensics',
+    summary: 'Correlate a Windows memory image and PCAP to uncover DLL side-loading and decrypt a payload.',
+    points: 120,
+    completion: '100%',
+    image: '/assets/images/advent-of-cyber/sq5-silent-night.png',
+    roomUrl: 'https://tryhackme.com/room/sq5-silent-night-h2rt6drm',
+  },
+  {
+    id: 6,
+    title: 'The Matryoshka',
+    focus: 'Web · Linux · container security',
+    summary: 'Trace a layered attack across SSTI, unsafe YAML, shell escape, Docker, and Redis.',
+    points: 90,
+    completion: '6 flags',
+    image: '/assets/images/advent-of-cyber/sq6-matryoshka.png',
+    roomUrl: 'https://tryhackme.com/room/sq6-the-matryoshka-h34s',
+  },
+];
+
 // One source of truth for completed rooms. Add new rooms here as they are finished.
 const adventRooms: AdventRoom[] = [
   {
