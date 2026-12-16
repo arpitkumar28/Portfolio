@@ -10,6 +10,7 @@ import {
   ExternalLink,
   Search,
   ShieldCheck,
+  Youtube,
   X,
 } from 'lucide-react';
 import {
@@ -109,16 +110,30 @@ function RoomCard({ room, isLatest }: { room: AdventRoom; isLatest: boolean }) {
           ))}
         </ul>
 
-        <a
-          href={writeupUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-flex min-h-11 items-center justify-between gap-3 border-t border-border pt-4 text-sm font-bold text-text-primary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background-card"
-          aria-label={`Open the GitHub write-up for Day ${String(room.day).padStart(2, '0')}: ${room.title}`}
-        >
-          <span className="inline-flex items-center gap-2"><BookOpen className="h-4 w-4 text-primary" aria-hidden="true" /> Read room write-up</span>
-          <ArrowUpRight className="h-4 w-4 shrink-0 text-text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-        </a>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border pt-4">
+          <a
+            href={writeupUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-text-primary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background-card"
+            aria-label={`Open the GitHub write-up for Day ${String(room.day).padStart(2, '0')}: ${room.title}`}
+          >
+            <BookOpen className="h-4 w-4 text-primary" aria-hidden="true" /> Read write-up
+            <ArrowUpRight className="h-4 w-4 shrink-0 text-text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
+          {room.videoUrl && (
+            <a
+              href={room.videoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-text-muted transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background-card"
+              aria-label={`Watch the Day ${String(room.day).padStart(2, '0')} video walkthrough on YouTube`}
+            >
+              <Youtube className="h-4 w-4 text-primary" aria-hidden="true" /> Video
+              <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
