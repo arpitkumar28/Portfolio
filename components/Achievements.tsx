@@ -6,7 +6,22 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Box, Cloud, Gamepad2, Pause, Play, ShieldCheck, Trophy } from 'lucide-react';
 import { Section } from './ui/Section';
 
-const achievements = [
+type Achievement = {
+  title: string;
+  label: string;
+  summary: string;
+  detail: string;
+  icon: typeof ShieldCheck;
+  image?: string;
+  imageAlt?: string;
+  href?: string;
+  linkLabel?: string;
+  secondaryHref?: string;
+  secondaryLinkLabel?: string;
+  tags: string[];
+};
+
+const achievements: Achievement[] = [
   {
     title: 'Advent of Cyber 2026 — Day 15',
     label: 'TryHackMe · Network Traffic Analysis',
@@ -18,6 +33,34 @@ const achievements = [
     href: '/#advent-of-cyber',
     linkLabel: 'Explore cybersecurity labs',
     tags: ['15 / 24 challenges', 'Wireshark', 'PCAP forensics', 'SOC investigations'],
+  },
+  {
+    title: 'SQ2: Box Office',
+    label: 'Advent of Cyber 2026 · Cypher Creek SideQuest',
+    summary: 'Completed the Box Office file-forensics challenge by uncovering an executable hidden inside an MP4 video.',
+    detail: 'Recovered and validated a 64-byte ELF header, reconstructed a Linux x86-64 executable, and solved its terminal puzzle. TryHackMe room completed at 100% for 30 points.',
+    icon: ShieldCheck,
+    image: '/assets/images/advent-of-cyber/sq2-box-office.png',
+    imageAlt: 'Orange and red abstract Box Office side quest artwork',
+    href: 'https://github.com/arpitkumar28/Advent-of-Cyber-2026',
+    linkLabel: 'View Advent of Cyber repository',
+    secondaryHref: 'https://tryhackme.com/room/sq2-box-office-4npjbgdt',
+    secondaryLinkLabel: 'Open TryHackMe room',
+    tags: ['MP4 forensics', 'ELF recovery', 'Binary analysis', 'Linux'],
+  },
+  {
+    title: 'SQ1: The Unwinnable Game',
+    label: 'Advent of Cyber 2026 · Cypher Creek SideQuest',
+    summary: 'Completed the five-flag boot-to-root challenge by tracing weaknesses from a web game to root on Linux.',
+    detail: 'Practised client-side HMAC analysis, command injection, Linux enumeration, deterministic password recovery, and privilege escalation. Room completed at 100% for 30 points.',
+    icon: ShieldCheck,
+    image: '/assets/images/advent-of-cyber/sq1-unwinnable-game.png',
+    imageAlt: 'Dark game arena artwork with bright orange symbols from SQ1: The Unwinnable Game',
+    href: 'https://github.com/arpitkumar28/Advent-of-Cyber-2026',
+    linkLabel: 'View Advent of Cyber repository',
+    secondaryHref: 'https://tryhackme.com/room/sq1-the-unwinnable-game-se4d',
+    secondaryLinkLabel: 'Open TryHackMe room',
+    tags: ['5 / 5 flags', 'Web security', 'Command injection', 'Linux privilege escalation'],
   },
   {
     title: 'HTB Season 12 — Aero',
@@ -174,7 +217,12 @@ export const Achievements: React.FC = () => {
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {active.tags.map((tag) => <span key={tag} className="rounded-full border border-border bg-background-elevated px-2.5 py-1 text-[9px] font-bold text-text-secondary sm:text-[10px]">{tag}</span>)}
                 </div>
-                {active.href && <Link href={active.href} className="mt-4 inline-flex w-fit items-center gap-2 rounded-lg bg-primary px-3.5 py-2 text-xs font-black text-background transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">{active.linkLabel}<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>}
+                {(active.href || active.secondaryHref) && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {active.href && <Link href={active.href} className="inline-flex min-h-9 w-fit items-center gap-2 rounded-lg bg-primary px-3.5 py-2 text-xs font-black text-background transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">{active.linkLabel}<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>}
+                    {active.secondaryHref && <a href={active.secondaryHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 w-fit items-center gap-2 rounded-lg border border-border bg-background-elevated px-3.5 py-2 text-xs font-bold text-text-primary transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">{active.secondaryLinkLabel}<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></a>}
+                  </div>
+                )}
               </div>
 
               <div className={`relative overflow-hidden border-t border-primary/15 bg-background-elevated md:min-h-full md:border-l md:border-t-0 ${active.title === 'Arya E-Sports Club' ? 'min-h-[190px]' : 'min-h-[150px]'}`}>
