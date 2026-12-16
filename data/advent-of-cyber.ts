@@ -97,6 +97,16 @@ export const adventSideQuests: AdventSideQuest[] = [
     image: '/assets/images/advent-of-cyber/sq6-matryoshka.png',
     roomUrl: 'https://tryhackme.com/room/sq6-the-matryoshka-h34s',
   },
+  {
+    id: 7,
+    title: 'Peak 404 — Summit Not Found',
+    focus: 'Web · cryptography · Linux · binary exploitation',
+    summary: 'Coordinate the RED and BLUE paths through chained vulnerabilities to reach the summit and light the Aurora Beacon.',
+    points: 90,
+    completion: '7 flags',
+    image: '/assets/images/advent-of-cyber/sq7-peak-404.png',
+    roomUrl: 'https://tryhackme.com/room/sq7-peak404-hb8ahdfo',
+  },
 ];
 
 // One source of truth for completed rooms. Add new rooms here as they are finished.
