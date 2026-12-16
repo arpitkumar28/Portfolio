@@ -26,6 +26,21 @@ import { GitHubIcon } from '@/components/ui/SocialIcons';
 const githubUrl = 'https://github.com/arpitkumar28/Advent-of-Cyber-2026';
 const liveWriteupsUrl = 'https://arpitkumar28.github.io/Advent-of-Cyber-2026/';
 const tryHackMeUrl = 'https://tryhackme.com/p/ArpitKumar28';
+const roomSearchIndex = new Map(
+  adventCollection.rooms.map((room) => [
+    room.day,
+    [
+      `day ${room.day}`,
+      String(room.day).padStart(2, '0'),
+      room.title,
+      room.category,
+      room.summary,
+      ...room.topics,
+    ].join(' ').toLowerCase(),
+  ]),
+);
+const sideQuestById = new Map(adventSideQuests.map((sideQuest) => [sideQuest.id, sideQuest]));
+const sideQuestPoints = adventSideQuests.reduce((total, sideQuest) => total + sideQuest.points, 0);
 
 function getLatestRoom(rooms: AdventRoom[]) {
   return rooms.reduce<AdventRoom | null>(
@@ -135,22 +150,13 @@ export const AdventOfCyber: React.FC = () => {
     ? Math.round((completedCount / totalRooms) * 1000) / 10
     : 0;
   const latestRoom = getLatestRoom(rooms);
-  const activeSideQuest = adventSideQuests.find((sideQuest) => sideQuest.id === activeSideQuestId);
-  const sideQuestPoints = adventSideQuests.reduce((total, sideQuest) => total + sideQuest.points, 0);
+  const activeSideQuest = activeSideQuestId === null ? undefined : sideQuestById.get(activeSideQuestId);
 
   const filteredRooms = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase();
+    const normalizedQuery = query.trim().toLowerCase();
     return rooms.filter((room) => {
       const matchesCategory = activeCategory === 'All' || room.category === activeCategory;
-      const searchableText = [
-        `day ${room.day}`,
-        String(room.day).padStart(2, '0'),
-        room.title,
-        room.category,
-        room.summary,
-        ...room.topics,
-      ].join(' ').toLocaleLowerCase();
-      return matchesCategory && (!normalizedQuery || searchableText.includes(normalizedQuery));
+      return matchesCategory && (!normalizedQuery || roomSearchIndex.get(room.day)?.includes(normalizedQuery));
     });
   }, [activeCategory, query, rooms]);
 
@@ -181,22 +187,24 @@ export const AdventOfCyber: React.FC = () => {
           </p>
         </header>
 
-        <section aria-labelledby="aoc-progress-title" className="relative overflow-hidden rounded-3xl border border-primary/25 bg-background-card p-5 shadow-2xl shadow-black/10 sm:p-7 lg:p-9">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
+        <section aria-labelledby="aoc-progress-title" className="relative overflow-hidden rounded-3xl border border-primary/35 bg-background-card p-5 shadow-2xl shadow-primary/5 sm:p-7 lg:p-9">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/80 to-transparent" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 -left-24 h-72 w-72 rounded-full bg-sky-500/[0.04] blur-3xl" />
           <div className="relative">
-            <div className="flex flex-col gap-7 lg:flex-row lg:items-start lg:justify-between">
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
               <div className="max-w-2xl">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-[0.15em] text-primary">Featured collection</span>
                   <span className="aoc-progress-status inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/5 px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-[0.14em]"><i aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> In progress</span>
                 </div>
-                <h3 id="aoc-progress-title" className="mt-5 text-2xl font-black tracking-tight text-text-primary sm:text-3xl">{platform} · {series}</h3>
+                <h3 id="aoc-progress-title" className="mt-5 text-2xl font-black tracking-tight text-text-primary sm:text-3xl">{platform} <span className="text-primary/70">·</span> {series}</h3>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-text-muted sm:text-base">A hands-on learning trail through blue-team investigations, web security, identity, AI, Linux, and backend fundamentals.</p>
               </div>
 
-              <div className="flex min-w-0 items-end gap-3 lg:min-w-[210px] lg:flex-col lg:items-end lg:gap-1">
+              <div className="flex w-fit items-baseline gap-2 rounded-2xl border border-primary/25 bg-background/45 px-4 py-3 shadow-inner shadow-primary/5 lg:ml-auto lg:flex-col lg:items-end lg:gap-0.5">
                 <strong className="font-display text-5xl font-black leading-none tracking-[-0.06em] text-primary sm:text-6xl">{completionPercent}%</strong>
-                <span className="pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-text-muted sm:text-xs">complete</span>
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-text-muted sm:text-xs">complete</span>
               </div>
             </div>
 
@@ -208,10 +216,10 @@ export const AdventOfCyber: React.FC = () => {
                 aria-valuemax={totalRooms}
                 aria-valuenow={completedCount}
                 aria-valuetext={`${completedCount} of ${totalRooms} rooms completed (${completionPercent} percent)`}
-                className="h-3 overflow-hidden rounded-full border border-primary/15 bg-background-elevated"
+                className="h-3.5 overflow-hidden rounded-full border border-primary/20 bg-background-elevated shadow-inner shadow-black/20"
               >
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-primary-600 via-primary to-[#F4CC78] shadow-[0_0_18px_rgba(232,184,91,.35)] transition-[width] duration-700 ease-out motion-reduce:transition-none"
+                  className="h-full rounded-full bg-gradient-to-r from-primary-600 via-primary to-[#FFE09B] shadow-[0_0_22px_rgba(232,184,91,.48)] transition-[width] duration-700 ease-out motion-reduce:transition-none"
                   style={{ width: progressReady ? `${completionPercent}%` : '0%' }}
                 />
               </div>
@@ -219,16 +227,16 @@ export const AdventOfCyber: React.FC = () => {
             </div>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl border border-border bg-background-elevated/65 p-4 sm:p-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-text-muted">Completed</p>
-                <p className="mt-2 text-3xl font-black text-text-primary">{completedCount}<span className="ml-1 text-sm font-bold text-text-subtle">rooms</span></p>
+              <div className="group rounded-2xl border border-emerald-400/20 bg-gradient-to-br from-emerald-400/[0.07] to-background-elevated/65 p-4 transition-colors hover:border-emerald-400/35 sm:p-5">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-text-muted">Rooms completed</p>
+                <p className="mt-2 text-3xl font-black tabular-nums text-text-primary">{completedCount}<span className="ml-1 text-sm font-bold text-text-subtle">/ {totalRooms}</span></p>
               </div>
-              <div className="rounded-2xl border border-border bg-background-elevated/65 p-4 sm:p-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-text-muted">Total rooms</p>
-                <p className="mt-2 text-3xl font-black text-text-primary">{totalRooms}<span className="ml-1 text-sm font-bold text-text-subtle">rooms</span></p>
+              <div className="rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/[0.07] to-background-elevated/65 p-4 transition-colors hover:border-primary/35 sm:p-5">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-text-muted">SideQuests completed</p>
+                <p className="mt-2 text-3xl font-black tabular-nums text-text-primary">{adventSideQuests.length}<span className="ml-1 text-sm font-bold text-text-subtle">/ {adventSideQuests.length}</span></p>
               </div>
-              <div className="rounded-2xl border border-border bg-background-elevated/65 p-4 sm:p-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-text-muted">Remaining</p>
+              <div className="rounded-2xl border border-border bg-gradient-to-br from-background-elevated to-background-elevated/45 p-4 transition-colors hover:border-primary/25 sm:p-5">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-text-muted">Daily rooms remaining</p>
                 <p className="mt-2 text-3xl font-black text-text-primary">{remainingCount}<span className="ml-1 text-sm font-bold text-text-subtle">rooms</span></p>
               </div>
             </div>
@@ -273,18 +281,18 @@ export const AdventOfCyber: React.FC = () => {
               </ol>
             </nav>
 
-            <section aria-labelledby="aoc-sidequests-title" className="mt-5 rounded-2xl border border-primary/20 bg-background-elevated/45 p-4 sm:p-5">
+            <section aria-labelledby="aoc-sidequests-title" className="mt-5 rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/[0.055] via-background-elevated/55 to-background-elevated/35 p-4 shadow-lg shadow-primary/[0.025] sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h4 id="aoc-sidequests-title" className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-primary sm:text-xs">Cypher Creek SideQuests</h4>
-                  <p className="mt-1 text-xs text-text-muted">One side-quest series · all six investigations completed</p>
+                  <p className="mt-1 text-xs text-text-muted">One side-quest series · {adventSideQuests.length} investigations completed</p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/5 px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-emerald-300">
-                  <Check className="h-3 w-3" aria-hidden="true" /> 6 / 6 · {sideQuestPoints} pts
+                  <Check className="h-3 w-3" aria-hidden="true" /> {adventSideQuests.length} / {adventSideQuests.length} · {sideQuestPoints} pts
                 </span>
               </div>
 
-              <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6" role="group" aria-label="Choose an Advent of Cyber side quest">
+              <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7" role="group" aria-label="Choose an Advent of Cyber side quest">
                 {adventSideQuests.map((sideQuest) => {
                   const selected = activeSideQuestId === sideQuest.id;
                   return (
