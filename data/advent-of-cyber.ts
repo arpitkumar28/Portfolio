@@ -34,6 +34,7 @@ export type AdventSideQuest = {
   points: number;
   completion: string;
   image: string;
+  writeupUrl?: string;
   roomUrl: string;
 };
 
@@ -106,6 +107,7 @@ export const adventSideQuests: AdventSideQuest[] = [
     points: 90,
     completion: '7 flags',
     image: '/assets/images/advent-of-cyber/sq7-peak-404.png',
+    writeupUrl: 'https://github.com/arpitkumar28/Advent-of-Cyber-2026/blob/main/Side-Quests/SQ7-Peak-404/index.md',
     roomUrl: 'https://tryhackme.com/room/sq7-peak404-hb8ahdfo',
   },
 ];

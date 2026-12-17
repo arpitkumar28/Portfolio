@@ -10,7 +10,7 @@ import {
   ExternalLink,
   Search,
   ShieldCheck,
-  Youtube,
+  Video,
   X,
 } from 'lucide-react';
 import {
@@ -129,7 +129,7 @@ function RoomCard({ room, isLatest }: { room: AdventRoom; isLatest: boolean }) {
               className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-text-muted transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background-card"
               aria-label={`Watch the Day ${String(room.day).padStart(2, '0')} video walkthrough on YouTube`}
             >
-              <Youtube className="h-4 w-4 text-primary" aria-hidden="true" /> Video
+              <Video className="h-4 w-4 text-primary" aria-hidden="true" /> Video
               <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
           )}
@@ -341,7 +341,7 @@ export const AdventOfCyber: React.FC = () => {
                     <p className="mt-1 text-xs leading-relaxed text-text-muted">{activeSideQuest.summary}</p>
                   </div>
                   <div className="flex shrink-0 flex-wrap gap-2 sm:flex-col">
-                    <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-border px-3 py-2 text-[11px] font-bold text-text-primary transition hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <a href={activeSideQuest.writeupUrl ?? githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-border px-3 py-2 text-[11px] font-bold text-text-primary transition hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                       GitHub <ExternalLink className="h-3 w-3" aria-hidden="true" />
                     </a>
                     <a href={activeSideQuest.roomUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-[11px] font-black text-[#17120A] transition hover:bg-[#F4CC78] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
