@@ -5,7 +5,8 @@ export type AdventCategory =
   | 'AI Security'
   | 'Web Security'
   | 'Backend & Networking'
-  | 'Network Traffic Analysis';
+  | 'Network Traffic Analysis'
+  | 'Digital Forensics';
 
 export type AdventRoom = {
   day: number;
@@ -243,6 +244,16 @@ const adventRooms: AdventRoom[] = [
     bannerImage: '/assets/images/advent-of-cyber/day-16-banner.png',
     videoUrl: 'https://youtu.be/69z4FalrdSE',
   },
+  {
+    day: 17,
+    title: 'Unwrap the Evidence',
+    category: 'Digital Forensics',
+    summary: 'Repair a damaged JPEG signature, inspect EXIF and GPS metadata, and uncover an embedded ZIP archive with Binwalk.',
+    topics: ['Digital Forensics', 'JPEG', 'File Signatures', 'EXIF', 'GPS Metadata', 'Binwalk'],
+    image: '/assets/images/advent-of-cyber/day-17.png',
+    bannerImage: '/assets/images/advent-of-cyber/day-17-banner.svg',
+    videoUrl: 'https://youtu.be/DVUDvMBvzsA',
+  },
 ];
 
 export const adventCollection: LabCollection = {
@@ -261,6 +272,7 @@ export const adventCategories: AdventCategory[] = [
   'Web Security',
   'Backend & Networking',
   'Network Traffic Analysis',
+  'Digital Forensics',
 ];
 
 export const getRoomWriteupUrl = (day: number) =>
