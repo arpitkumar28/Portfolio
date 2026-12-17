@@ -101,8 +101,8 @@ export const adventSideQuests: AdventSideQuest[] = [
   {
     id: 7,
     title: 'Peak 404 — Summit Not Found',
-    focus: 'Web · cryptography · Linux · binary exploitation',
-    summary: 'Coordinate the RED and BLUE paths through chained vulnerabilities to reach the summit and light the Aurora Beacon.',
+    focus: 'Hard boot-to-root · 7 flags · 90 points',
+    summary: 'Coordinate the RED and BLUE routes, exchange permits and engineer flags, and chain web, cryptography, Linux, and binary exploitation skills to restore the Aurora Beacon.',
     points: 90,
     completion: '7 flags',
     image: '/assets/images/advent-of-cyber/sq7-peak-404.png',
