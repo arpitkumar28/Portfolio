@@ -254,6 +254,24 @@ const adventRooms: AdventRoom[] = [
     bannerImage: '/assets/images/advent-of-cyber/day-17-banner.svg',
     videoUrl: 'https://youtu.be/DVUDvMBvzsA',
   },
+  {
+    day: 18,
+    title: 'Homemade',
+    category: 'SOC & Blue Team',
+    summary: 'Completed TryHackMe Advent of Cyber 2026 challenge covering Windows event-log investigation, PowerShell analysis, Sysmon monitoring, and persistence detection.',
+    topics: [
+      'Windows Security',
+      'ClickFix',
+      'Living Off the Land',
+      'LOLBAS',
+      'PowerShell',
+      'Sysmon',
+      'Windows Persistence',
+    ],
+    image: '/assets/images/advent-of-cyber/day-18.png',
+    bannerImage: '/assets/images/advent-of-cyber/day-18-banner.svg',
+    videoUrl: 'https://youtu.be/iGvqbWFS1eE',
+  },
 ];
 
 export const adventCollection: LabCollection = {
