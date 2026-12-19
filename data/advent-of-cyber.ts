@@ -35,7 +35,7 @@ export type AdventSideQuest = {
   summary: string;
   points: number;
   completion: string;
-  image: string;
+  image?: string;
   writeupUrl?: string;
   roomUrl: string;
 };
@@ -111,6 +111,16 @@ export const adventSideQuests: AdventSideQuest[] = [
     image: '/assets/images/advent-of-cyber/sq7-peak-404.png',
     writeupUrl: 'https://github.com/arpitkumar28/Advent-of-Cyber-2026/blob/main/Side-Quests/SQ7-Peak-404/index.md',
     roomUrl: 'https://tryhackme.com/room/sq7-peak404-hb8ahdfo',
+  },
+  {
+    id: 8,
+    title: 'The Stream',
+    focus: 'AI & Cloud · Azure · OIDC · CI/CD security',
+    summary: 'Investigate a connected cloud environment through AI prompt security, deployment history, secret handling, federated identity, and SSH key recovery.',
+    points: 90,
+    completion: '5 objectives',
+    writeupUrl: 'https://github.com/arpitkumar28/Advent-of-Cyber-2026/blob/main/side-quests/sq8-the-stream/index.md',
+    roomUrl: 'https://tryhackme.com/room/sq8-the-stream',
   },
 ];
 

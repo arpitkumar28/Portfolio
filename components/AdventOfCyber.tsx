@@ -307,7 +307,7 @@ export const AdventOfCyber: React.FC = () => {
                 </span>
               </div>
 
-              <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7" role="group" aria-label="Choose an Advent of Cyber side quest">
+              <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-8" role="group" aria-label="Choose an Advent of Cyber side quest">
                 {adventSideQuests.map((sideQuest) => {
                   const selected = activeSideQuestId === sideQuest.id;
                   return (
@@ -328,8 +328,12 @@ export const AdventOfCyber: React.FC = () => {
 
               {activeSideQuest && (
                 <article className="mt-4 flex flex-col gap-3 rounded-xl border border-border bg-background-card/80 p-3 sm:flex-row sm:items-center sm:gap-4 sm:p-4">
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-border bg-[#080B10]">
-                    <Image src={activeSideQuest.image} alt="" aria-hidden="true" fill sizes="64px" className="object-contain p-1" />
+                  <div className="relative grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-lg border border-border bg-[#080B10]">
+                    {activeSideQuest.image ? (
+                      <Image src={activeSideQuest.image} alt="" aria-hidden="true" fill sizes="64px" className="object-contain p-1" />
+                    ) : (
+                      <ShieldCheck className="h-8 w-8 text-primary/65" strokeWidth={1.2} aria-hidden="true" />
+                    )}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
