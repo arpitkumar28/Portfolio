@@ -119,6 +119,7 @@ export const adventSideQuests: AdventSideQuest[] = [
     summary: 'Investigate a connected cloud environment through AI prompt security, deployment history, secret handling, federated identity, and SSH key recovery.',
     points: 90,
     completion: '5 objectives',
+    image: '/assets/images/advent-of-cyber/sq8-the-stream.png',
     writeupUrl: 'https://github.com/arpitkumar28/Advent-of-Cyber-2026/blob/main/side-quests/sq8-the-stream/index.md',
     roomUrl: 'https://tryhackme.com/room/sq8-the-stream',
   },
