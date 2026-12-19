@@ -6,7 +6,8 @@ export type AdventCategory =
   | 'Web Security'
   | 'Backend & Networking'
   | 'Network Traffic Analysis'
-  | 'Digital Forensics';
+  | 'Digital Forensics'
+  | 'Security Assessment';
 
 export type AdventRoom = {
   day: number;
@@ -272,6 +273,24 @@ const adventRooms: AdventRoom[] = [
     bannerImage: '/assets/images/advent-of-cyber/day-18-banner.svg',
     videoUrl: 'https://youtu.be/iGvqbWFS1eE',
   },
+  {
+    day: 19,
+    title: 'Battle Plan',
+    category: 'Security Assessment',
+    summary: 'A completed educational cybersecurity lab focused on authorisation, scope definition, documentation, responsible security practices, and reporting.',
+    topics: [
+      'Authorisation',
+      'Scope Definition',
+      'Rules of Engagement',
+      'Documentation',
+      'Evidence Collection',
+      'Responsible Practice',
+      'Security Reporting',
+    ],
+    image: '/assets/images/advent-of-cyber/day-19.png',
+    bannerImage: '/assets/images/advent-of-cyber/day-19-banner.png',
+    videoUrl: 'https://youtu.be/vumNQTLUO0E',
+  },
 ];
 
 export const adventCollection: LabCollection = {
@@ -291,6 +310,7 @@ export const adventCategories: AdventCategory[] = [
   'Backend & Networking',
   'Network Traffic Analysis',
   'Digital Forensics',
+  'Security Assessment',
 ];
 
 export const getRoomWriteupUrl = (day: number) =>
