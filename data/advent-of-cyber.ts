@@ -319,6 +319,24 @@ const adventRooms: AdventRoom[] = [
     image: '/assets/images/advent-of-cyber/day-20.png',
     bannerImage: '/assets/images/advent-of-cyber/day-20-banner.png',
   },
+  {
+    day: 21,
+    title: 'Top of the Stairs',
+    category: 'Linux & OSINT',
+    summary: 'Investigate a Linux foothold, enumerate sudo and SUID permissions, analyse CVE-2025-32463, and escalate to root through an authorised lab exercise.',
+    topics: [
+      'Linux Privilege Escalation',
+      'SUID',
+      'sudo',
+      'CVE-2025-32463',
+      'chroot',
+      'nsswitch.conf',
+      'Root Verification',
+    ],
+    image: '/assets/images/advent-of-cyber/day-21.png',
+    bannerImage: '/assets/images/advent-of-cyber/day-21-banner.png',
+    videoUrl: 'https://www.youtube.com/watch?v=yStMMl_tyIA',
+  },
 ];
 
 export const adventCollection: LabCollection = {
