@@ -337,6 +337,24 @@ const adventRooms: AdventRoom[] = [
     bannerImage: '/assets/images/advent-of-cyber/day-21-banner.png',
     videoUrl: 'https://www.youtube.com/watch?v=yStMMl_tyIA',
   },
+  {
+    day: 22,
+    title: 'Booby-Trapped Invite',
+    category: 'AI Security',
+    summary: 'Demonstrate indirect prompt injection by hiding malicious instructions in calendar content and tracing them through an AI agent with connected tools.',
+    topics: [
+      'Indirect Prompt Injection',
+      'LLM Security',
+      'AI Agents',
+      'System Prompts',
+      'Calendar Security',
+      'Least Privilege',
+      'Human-in-the-Loop',
+    ],
+    image: '/assets/images/advent-of-cyber/day-22.png',
+    bannerImage: '/assets/images/advent-of-cyber/day-22-banner.png',
+    videoUrl: 'https://youtu.be/c7SObUu-fKc',
+  },
 ];
 
 export const adventCollection: LabCollection = {
