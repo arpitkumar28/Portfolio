@@ -365,6 +365,23 @@ const adventRooms: AdventRoom[] = [
     bannerImage: '/assets/images/advent-of-cyber/day-22-banner.png',
     videoUrl: 'https://youtu.be/c7SObUu-fKc',
   },
+  {
+    day: 23,
+    title: 'IAM Home Alone',
+    category: 'Malware & Identity',
+    summary: 'Enumerate AWS IAM users and roles, assume authorised roles, retrieve vault secrets from S3, and invoke Lambda to restore the Power Plant controls.',
+    topics: [
+      'AWS IAM',
+      'STS AssumeRole',
+      'Permissions Boundaries',
+      'Amazon S3',
+      'AWS Lambda',
+      'Cloud Privilege Escalation',
+    ],
+    image: '/assets/images/advent-of-cyber/day-23.png',
+    bannerImage: '/assets/images/advent-of-cyber/day-23-banner.png',
+    videoUrl: 'https://youtu.be/vOn7yOr_7hQ',
+  },
 ];
 
 export const adventCollection: LabCollection = {
