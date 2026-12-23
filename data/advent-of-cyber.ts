@@ -123,6 +123,16 @@ export const adventSideQuests: AdventSideQuest[] = [
     writeupUrl: 'https://github.com/arpitkumar28/Advent-of-Cyber-2026/blob/main/side-quests/sq8-the-stream/index.md',
     roomUrl: 'https://tryhackme.com/room/sq8-the-stream',
   },
+  {
+    id: 9,
+    title: 'Dashing Through the CAN-mas',
+    focus: 'Automotive security · PHP · Linux · CAN/UDS',
+    summary: 'Chain PHP deserialization, Linux privilege escalation, WAF bypass, and weak UDS authentication across three security boundaries.',
+    points: 120,
+    completion: '3 flags',
+    image: '/assets/images/advent-of-cyber/sq9-dashing-through-the-can-mas.png',
+    roomUrl: 'https://tryhackme.com/room/sq9-dashing-through-the-canmas-gffgrw',
+  },
 ];
 
 // One source of truth for completed rooms. Add new rooms here as they are finished.
