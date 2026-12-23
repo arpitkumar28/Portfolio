@@ -302,6 +302,23 @@ const adventRooms: AdventRoom[] = [
     bannerImage: '/assets/images/advent-of-cyber/day-19-banner.png',
     videoUrl: 'https://youtu.be/vumNQTLUO0E',
   },
+  {
+    day: 20,
+    title: 'Casing the Joint',
+    category: 'Backend & Networking',
+    summary: 'Enumerate TCP and UDP services, inspect web and banner information, recover a relay broadcast, and trigger a port-knock sequence to expose a hidden control channel.',
+    topics: [
+      'Nmap',
+      'TCP/UDP Reconnaissance',
+      'Service Detection',
+      'Banner Grabbing',
+      'Netcat',
+      'Port Knocking',
+      'Firewall Evasion',
+    ],
+    image: '/assets/images/advent-of-cyber/day-20.png',
+    bannerImage: '/assets/images/advent-of-cyber/day-20-banner.png',
+  },
 ];
 
 export const adventCollection: LabCollection = {
