@@ -164,6 +164,7 @@ export const AdventOfCyber: React.FC = () => {
   const completionPercent = totalRooms > 0
     ? Math.round((completedCount / totalRooms) * 1000) / 10
     : 0;
+  const isCollectionComplete = completedCount >= totalRooms;
   const latestRoom = getLatestRoom(rooms);
   const activeSideQuest = activeSideQuestId === null ? undefined : sideQuestById.get(activeSideQuestId);
 
@@ -211,7 +212,7 @@ export const AdventOfCyber: React.FC = () => {
               <div className="max-w-2xl">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-[0.15em] text-primary">Featured collection</span>
-                  <span className="aoc-progress-status inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/5 px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-[0.14em]"><i aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> In progress</span>
+                  <span className="aoc-progress-status inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/5 px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-[0.14em]"><i aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> {isCollectionComplete ? 'Completed' : 'In progress'}</span>
                 </div>
                 <h3 id="aoc-progress-title" className="mt-5 text-2xl font-black tracking-tight text-text-primary sm:text-3xl">{platform} <span className="text-primary/70">·</span> {series}</h3>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-text-muted sm:text-base">A hands-on learning trail through blue-team investigations, web security, identity, AI, Linux, and backend fundamentals.</p>
