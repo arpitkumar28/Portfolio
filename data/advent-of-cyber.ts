@@ -382,6 +382,25 @@ const adventRooms: AdventRoom[] = [
     bannerImage: '/assets/images/advent-of-cyber/day-23-banner.png',
     videoUrl: 'https://youtu.be/vOn7yOr_7hQ',
   },
+  {
+    day: 24,
+    title: 'Merry Christmas, Ya Filthy Animal',
+    category: 'Security Assessment',
+    summary: 'Complete the final revision showdown by defeating four escape routes covering phishing, web security, SOC investigation, and cloud security.',
+    topics: [
+      'Phishing',
+      'Web Security',
+      'SQL Injection',
+      'IDOR',
+      'Digital Forensics',
+      'SIEM',
+      'AWS IAM',
+      'Prompt Injection',
+    ],
+    image: '/assets/images/advent-of-cyber/day-24.png',
+    bannerImage: '/assets/images/advent-of-cyber/day-24-banner.png',
+    videoUrl: 'https://www.youtube.com/watch?v=dJupi9AoQ3Q',
+  },
 ];
 
 export const adventCollection: LabCollection = {
