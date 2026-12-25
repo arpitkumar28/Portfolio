@@ -308,7 +308,7 @@ export const AdventOfCyber: React.FC = () => {
                 </span>
               </div>
 
-              <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-8" role="group" aria-label="Choose an Advent of Cyber side quest">
+              <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-10" role="group" aria-label="Choose an Advent of Cyber side quest">
                 {adventSideQuests.map((sideQuest) => {
                   const selected = activeSideQuestId === sideQuest.id;
                   return (
