@@ -17,6 +17,7 @@ import { AmbientTechBackdrop } from '@/components/ui/AmbientTechBackdrop';
 import { ExternalLink } from 'lucide-react';
 import { VisitorCounter } from '@/components/VisitorCounter';
 import { AdventOfCyber } from '@/components/AdventOfCyber';
+import { Certificates } from '@/components/Certificates';
 
 export default function Home() {
   return (
@@ -105,6 +106,7 @@ export default function Home() {
         <div className="portfolio-content mx-auto max-w-7xl px-4 py-2 md:px-8 lg:py-4">
           <div className="space-y-0">
             <Achievements />
+            <Certificates />
             <Projects />
             <ProblemSolvingSecurity />
             <AdventOfCyber />
